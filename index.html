@@ -3,212 +3,185 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Painel de monitoramento SIEM simplificado com eventos, alertas, correlação e integrações.">
-    <meta name="theme-color" content="#070b12">
+    <meta name="description" content="Console SIEM simplificado com eventos, alertas, correlação e integrações.">
+    <meta name="theme-color" content="#040608">
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/dashboard.css">
-    <title>SIEM Simplificado | Central de monitoramento</title>
+    <title>SIEM · Visão geral</title>
 </head>
 <body>
     <a class="skip-link" href="#conteudo">Pular para o painel</a>
 
-    <div class="app-shell">
-        <aside class="sidebar">
-            <div class="brand">
-                <span class="brand-mark" aria-hidden="true"><i class="bi bi-shield-lock"></i></span>
-                <div>
-                    <strong>SIEM</strong>
-                    <small>simplificado</small>
-                </div>
-            </div>
+    <div class="app">
+        <aside class="rail" aria-label="Navegação do console">
+            <a class="rail-logo" href="#conteudo" aria-label="SIEM, ir para o painel">S</a>
 
-            <nav class="side-nav" aria-label="Navegação principal">
-                <a href="#conteudo" class="nav-link is-active"><i class="bi bi-grid-1x2" aria-hidden="true"></i> Visão geral</a>
-                <a href="#eventos" class="nav-link"><i class="bi bi-activity" aria-hidden="true"></i> Eventos</a>
-                <a href="#alertas" class="nav-link"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Alertas</a>
-                <a href="#saude" class="nav-link"><i class="bi bi-hdd-stack" aria-hidden="true"></i> Integrações</a>
-                <a href="#documentacao" class="nav-link"><i class="bi bi-journal-code" aria-hidden="true"></i> Documentação</a>
+            <nav class="rail-nav">
+                <a href="#conteudo" class="rail-link is-active" aria-label="Visão geral" title="Visão geral"><i class="bi bi-grid" aria-hidden="true"></i></a>
+                <a href="#eventos" class="rail-link" aria-label="Eventos" title="Eventos"><i class="bi bi-list-ul" aria-hidden="true"></i></a>
+                <a href="#alertas" class="rail-link" aria-label="Alertas" title="Alertas"><i class="bi bi-exclamation-circle" aria-hidden="true"></i></a>
+                <a href="#saude" class="rail-link" aria-label="Fontes de dados" title="Fontes de dados"><i class="bi bi-database" aria-hidden="true"></i></a>
+                <a href="#documentacao" class="rail-link" aria-label="Documentação" title="Documentação"><i class="bi bi-journal-text" aria-hidden="true"></i></a>
             </nav>
 
-            <div class="sidebar-foot">
-                <div class="engine-status"><span class="pulse" aria-hidden="true"></span> Correlação ativa</div>
-                <small>Regra: BRUTE_FORCE · 5/10 min</small>
-            </div>
+            <span class="rail-user" title="Paulo Henrique">PH</span>
         </aside>
 
         <div class="workspace">
             <header class="topbar">
-                <div class="topbar-title">
-                    <span class="eyebrow">/ monitoramento</span>
-                    <strong>Console operacional</strong>
-                </div>
-                <div class="topbar-actions">
-                    <label class="search-box">
-                        <i class="bi bi-search" aria-hidden="true"></i>
-                        <input id="search" type="search" placeholder="Buscar IP, tipo ou mensagem" aria-label="Buscar eventos">
-                    </label>
-                    <label class="select-box">
-                        <span class="sr-only">Ambiente</span>
-                        <select id="environment">
-                            <option value="all">Todos os ambientes</option>
-                            <option value="producao">Produção</option>
-                            <option value="homologacao">Homologação</option>
-                            <option value="desenvolvimento">Desenvolvimento</option>
-                        </select>
-                    </label>
-                    <span class="live-pill"><span aria-hidden="true"></span> ao vivo</span>
+                <div class="crumbs"><span>siem</span><span>/</span><span>dashboards</span><span>/</span><strong>visão-geral</strong></div>
+                <div class="top-actions">
+                    <span class="saved" id="saved">salvo há 2 min</span>
+                    <button type="button" class="icon-btn" id="refresh" aria-label="Atualizar painel" title="Atualizar painel"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i></button>
+                    <button type="button" class="icon-btn" aria-label="Compartilhar painel" title="Compartilhar painel"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></button>
+                    <span class="top-avatar" aria-hidden="true">PH</span>
                 </div>
             </header>
 
-            <main class="content" id="conteudo">
-                <section class="page-heading">
-                    <div>
-                        <p class="eyebrow">Visão geral</p>
-                        <h1>Central de segurança</h1>
-                        <p class="lede">Eventos, alertas e integrações em um só lugar. Os dados abaixo são de demonstração e representam o fluxo da API Java.</p>
+            <main class="dashboard" id="conteudo">
+                <div class="dash-bar">
+                    <div class="dash-title">
+                        <h1>Visão geral de segurança</h1>
+                        <p>4 fontes conectadas · índice <code>siem-events</code></p>
                     </div>
-                    <div class="heading-actions">
-                        <button type="button" class="button button-primary" id="simulate">
-                            <i class="bi bi-lightning-charge" aria-hidden="true"></i>
-                            Simular eventos
-                        </button>
-                        <a class="button button-ghost" href="#documentacao">Ver API</a>
+                    <div class="variables">
+                        <label class="variable">
+                            <span>ambiente</span>
+                            <select id="environment">
+                                <option value="all">todos</option>
+                                <option value="producao">produção</option>
+                                <option value="homologacao">homologação</option>
+                                <option value="desenvolvimento">desenvolvimento</option>
+                            </select>
+                        </label>
+                        <div class="range-tabs" role="group" aria-label="Janela de tempo">
+                            <button type="button" data-range="1h">1h</button>
+                            <button type="button" class="is-active" data-range="24h">24h</button>
+                            <button type="button" data-range="7d">7d</button>
+                        </div>
+                        <button type="button" class="run-btn" id="simulate"><i class="bi bi-plus-lg" aria-hidden="true"></i> simular</button>
                     </div>
+                </div>
+
+                <section class="stats" aria-label="Indicadores">
+                    <article class="stat">
+                        <span class="stat-label">eventos / 24h</span>
+                        <div class="stat-value"><strong id="kpi-events">2.847</strong><span class="spark"><i style="height:35%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:68%"></i><i style="height:58%"></i><i style="height:81%"></i><i style="height:74%"></i></span></div>
+                        <span class="stat-note">+12,4% vs. período anterior</span>
+                    </article>
+                    <article class="stat">
+                        <span class="stat-label">alertas abertos</span>
+                        <div class="stat-value"><strong id="kpi-alerts">7</strong><span class="spark is-warn"><i style="height:22%"></i><i style="height:30%"></i><i style="height:48%"></i><i style="height:40%"></i><i style="height:66%"></i><i style="height:58%"></i><i style="height:72%"></i></span></div>
+                        <span class="stat-note">2 críticos sem resposta</span>
+                    </article>
+                    <article class="stat">
+                        <span class="stat-label">ips observados</span>
+                        <div class="stat-value"><strong id="kpi-ips">312</strong><span class="spark"><i style="height:42%"></i><i style="height:38%"></i><i style="height:55%"></i><i style="height:50%"></i><i style="height:63%"></i><i style="height:60%"></i><i style="height:69%"></i></span></div>
+                        <span class="stat-note">9 sub-redes monitoradas</span>
+                    </article>
+                    <article class="stat">
+                        <span class="stat-label">latência de ingestão</span>
+                        <div class="stat-value"><strong id="kpi-latency">42 ms</strong><span class="spark"><i style="height:64%"></i><i style="height:58%"></i><i style="height:61%"></i><i style="height:49%"></i><i style="height:52%"></i><i style="height:45%"></i><i style="height:48%"></i></span></div>
+                        <span class="stat-note">p95 em 128 ms</span>
+                    </article>
                 </section>
 
-                <section class="kpis" aria-label="Indicadores da operação">
-                    <article class="kpi">
-                        <span class="kpi-label">Eventos hoje</span>
-                        <strong id="kpi-events">2.847</strong>
-                        <span class="kpi-trend is-up"><i class="bi bi-arrow-up-right" aria-hidden="true"></i> 12,4%</span>
-                    </article>
-                    <article class="kpi">
-                        <span class="kpi-label">Alertas ativos</span>
-                        <strong id="kpi-alerts">7</strong>
-                        <span class="kpi-trend is-warn"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> 2 críticos</span>
-                    </article>
-                    <article class="kpi">
-                        <span class="kpi-label">IPs monitorados</span>
-                        <strong id="kpi-ips">312</strong>
-                        <span class="kpi-trend"><i class="bi bi-diagram-3" aria-hidden="true"></i> 9 sub-redes</span>
-                    </article>
-                    <article class="kpi">
-                        <span class="kpi-label">Latência média</span>
-                        <strong id="kpi-latency">42 ms</strong>
-                        <span class="kpi-trend is-up"><i class="bi bi-arrow-down-right" aria-hidden="true"></i> 3 ms</span>
-                    </article>
-                </section>
-
-                <div class="dashboard-grid">
+                <div class="panels">
                     <section class="panel panel-chart" aria-labelledby="chart-title">
                         <div class="panel-head">
-                            <div>
-                                <h2 id="chart-title">Volume de eventos</h2>
-                                <p>Ingestão indexada no Elasticsearch</p>
-                            </div>
-                            <div class="range-tabs" role="group" aria-label="Período do gráfico">
-                                <button type="button" data-range="1h">1h</button>
-                                <button type="button" class="is-active" data-range="24h">24h</button>
-                                <button type="button" data-range="7d">7d</button>
+                            <div><h2 id="chart-title">Eventos por minuto</h2><span>siem-events · count()</span></div>
+                            <button type="button" class="panel-menu" aria-label="Opções do painel"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+                        </div>
+                        <div class="plot-shell">
+                            <div class="y-axis"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+                            <div class="plot">
+                                <div class="chart" id="chart" role="img" aria-label="Barras com o volume de eventos"></div>
+                                <svg class="chart-line" id="chart-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline id="chart-polyline" points="" vector-effect="non-scaling-stroke"></polyline></svg>
+                                <div class="x-axis"><span>-24h</span><span>-18h</span><span>-12h</span><span>-6h</span><span>agora</span></div>
                             </div>
                         </div>
-                        <div class="chart" id="chart" role="img" aria-label="Gráfico de barras com o volume de eventos no período selecionado"></div>
-                        <div class="chart-foot">
-                            <span><i class="bi bi-circle-fill" aria-hidden="true"></i> Eventos indexados</span>
-                            <span id="chart-total">0 eventos no período</span>
+                        <div class="legend">
+                            <span><i class="dot dot-events" aria-hidden="true"></i> eventos <b id="chart-total">0</b></span>
+                            <span><i class="dot dot-alerts" aria-hidden="true"></i> alertas correlacionados</span>
                         </div>
                     </section>
 
                     <section class="panel panel-alerts" id="alertas" aria-labelledby="alerts-title">
                         <div class="panel-head">
-                            <div>
-                                <h2 id="alerts-title">Alertas prioritários</h2>
-                                <p>Gerados pela correlação</p>
-                            </div>
+                            <div><h2 id="alerts-title">Alertas</h2><span>criados nas últimas 24h</span></div>
                             <span class="counter" id="alert-count">0</span>
                         </div>
                         <div class="alert-list" id="alert-list"></div>
-                        <a class="panel-link" href="#eventos">Ver todos os eventos <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                        <a class="panel-foot" href="#eventos">abrir eventos relacionados <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
                     </section>
 
                     <section class="panel panel-events" id="eventos" aria-labelledby="events-title">
                         <div class="panel-head">
-                            <div>
-                                <h2 id="events-title">Fluxo de eventos</h2>
-                                <p id="event-count">0 eventos</p>
-                            </div>
-                            <div class="filter-chips" role="group" aria-label="Filtrar por severidade">
-                                <button type="button" class="is-active" data-filter="todos">Todos</button>
-                                <button type="button" data-filter="critico">Crítico</button>
-                                <button type="button" data-filter="alto">Alto</button>
-                                <button type="button" data-filter="medio">Médio</button>
-                            </div>
+                            <div><h2 id="events-title">Eventos</h2><span id="event-count">0 registros</span></div>
+                            <button type="button" class="panel-menu" aria-label="Opções do painel"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+                        </div>
+                        <div class="query-bar">
+                            <i class="bi bi-search" aria-hidden="true"></i>
+                            <input id="search" type="search" aria-label="Buscar eventos" placeholder="buscar por source.ip, event.type ou mensagem">
+                        </div>
+                        <div class="filter-chips" role="group" aria-label="Filtrar por nível">
+                            <button type="button" class="is-active" data-filter="todos">todos</button>
+                            <button type="button" data-filter="critico">crítico</button>
+                            <button type="button" data-filter="alto">alto</button>
+                            <button type="button" data-filter="medio">médio</button>
                         </div>
                         <div class="table-wrap">
                             <table>
-                                <thead>
-                                    <tr>
-                                        <th scope="col">Horário</th>
-                                        <th scope="col">Origem</th>
-                                        <th scope="col">Tipo</th>
-                                        <th scope="col">Mensagem</th>
-                                        <th scope="col">Nível</th>
-                                    </tr>
-                                </thead>
+                                <thead><tr><th scope="col">#</th><th scope="col">@timestamp</th><th scope="col">source.ip</th><th scope="col">event.type</th><th scope="col">message</th><th scope="col">nível</th></tr></thead>
                                 <tbody id="event-list"></tbody>
                             </table>
                         </div>
-                        <p class="empty" id="empty-state" hidden>Nenhum evento corresponde aos filtros.</p>
+                        <p class="empty" id="empty-state" hidden>sem resultados para esta consulta</p>
                     </section>
 
                     <section class="panel panel-health" id="saude" aria-labelledby="health-title">
-                        <div class="panel-head">
-                            <div>
-                                <h2 id="health-title">Saúde dos serviços</h2>
-                                <p>Stack de processamento</p>
-                            </div>
-                            <i class="bi bi-heart-pulse panel-icon" aria-hidden="true"></i>
-                        </div>
+                        <div class="panel-head"><div><h2 id="health-title">Fontes de dados</h2><span>última verificação 14:32</span></div></div>
                         <div class="health-list" id="health-list"></div>
                     </section>
 
                     <section class="panel panel-rule" aria-labelledby="rule-title">
-                        <div class="panel-head">
-                            <div>
-                                <h2 id="rule-title">Regra de correlação</h2>
-                                <p>Execução a cada 30 segundos</p>
-                            </div>
-                            <span class="status-dot" aria-hidden="true"></span>
-                        </div>
+                        <div class="panel-head"><div><h2 id="rule-title">Regra ativa</h2><span>CorrelationService · 30s</span></div><span class="rule-state">online</span></div>
                         <dl class="rule-details">
-                            <div><dt>Nome</dt><dd>BRUTE_FORCE</dd></div>
-                            <div><dt>Evento</dt><dd>FAILED_LOGIN</dd></div>
-                            <div><dt>Limiar</dt><dd>5 ocorrências</dd></div>
-                            <div><dt>Janela</dt><dd>10 minutos</dd></div>
+                            <div><dt>rule</dt><dd>BRUTE_FORCE</dd></div>
+                            <div><dt>match</dt><dd>event.type = FAILED_LOGIN</dd></div>
+                            <div><dt>group by</dt><dd>source.ip</dd></div>
+                            <div><dt>threshold</dt><dd>count ≥ 5 / 10m</dd></div>
                         </dl>
-                        <code class="rule-code">sourceIp · count ≥ 5 · timestamp ≥ now-10m</code>
+                        <pre class="rule-code">bucket.key ≥ 5 where timestamp ≥ now-10m</pre>
+                    </section>
+
+                    <section class="panel panel-timeline" aria-labelledby="timeline-title">
+                        <div class="panel-head"><div><h2 id="timeline-title">Linha do tempo</h2><span>45.83.121.9 · brute force</span></div></div>
+                        <ol class="timeline" id="timeline">
+                            <li><time>14:22</time><span>5 tentativas falhas agrupadas por IP</span></li>
+                            <li><time>14:24</time><span>Alerta BRUTE_FORCE gravado em siem-alerts</span></li>
+                            <li><time>14:31</time><span>Novas tentativas na mesma janela</span></li>
+                        </ol>
                     </section>
                 </div>
 
                 <section class="doc-strip" id="documentacao" aria-labelledby="doc-title">
                     <div>
-                        <p class="eyebrow">Integração</p>
-                        <h2 id="doc-title">Conecte a API ao painel</h2>
-                        <p>A aplicação Spring Boot recebe eventos em <code>POST /api/logs</code>, indexa em <code>siem-events</code> e publica alertas em <code>GET /api/alerts</code>.</p>
+                        <h2 id="doc-title">Ingestão via API</h2>
+                        <p>Este painel usa dados de demonstração. A API Java recebe eventos em <code>POST /api/logs</code> e consulta alertas em <code>GET /api/alerts</code>.</p>
                     </div>
-                    <pre><code>curl -X POST http://localhost:8080/api/logs \
-  -H "Content-Type: application/json" \
+                    <pre><code>curl -X POST localhost:8080/api/logs -H 'Content-Type: application/json' \
   -d '{"sourceIp":"1.2.3.4","eventType":"FAILED_LOGIN","message":"senha errada"}'</code></pre>
                 </section>
 
                 <footer class="footer">
-                    <span>SIEM Simplificado · Java 17 + Spring Boot + Elasticsearch</span>
-                    <span>Painel demonstrativo · <a href="https://github.com/Bypaulohx/SIEM-Simplificado-Java-Elasticsearch-">código no GitHub</a></span>
+                    <span>SIEM Simplificado · Java 17 · Spring Boot · Elasticsearch 8</span>
+                    <a href="https://github.com/Bypaulohx/SIEM-Simplificado-Java-Elasticsearch-">código no GitHub</a>
                 </footer>
             </main>
         </div>

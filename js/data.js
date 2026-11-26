@@ -33,6 +33,12 @@ window.SiemDemo.charts = {
     '7d': [420, 380, 450, 510, 470, 590, 640]
 };
 
+window.SiemDemo.alertSeries = {
+    '1h': [3, 4, 2, 5, 3, 6, 4, 5, 7, 6, 8, 7, 9, 8, 10, 7, 11, 9, 12, 10, 13, 11, 14, 12],
+    '24h': [12, 16, 14, 19, 22, 18, 25, 21, 29, 34, 31, 38, 36, 42, 39, 45, 41, 48, 44, 52, 49, 55, 51, 58],
+    '7d': [180, 220, 190, 260, 240, 310, 340]
+};
+
 window.SiemDemo.simulations = [
     { type: 'FAILED_LOGIN', message: 'Tentativa de login com senha inválida', level: 'critico', environment: 'producao' },
     { type: 'PORT_SCAN', message: 'Varredura detectada em portas 22-443', level: 'alto', environment: 'homologacao' },

@@ -14,18 +14,28 @@ window.SiemDemo = window.SiemDemo || {};
         return value.toLocaleString('pt-BR');
     }
 
-    function renderChart(container, values) {
+    function renderChart(container, line, values, alertValues) {
         const maximum = Math.max(...values);
         const fragment = document.createDocumentFragment();
 
         values.forEach((value) => {
             const bar = create('div', 'bar');
-            bar.style.height = `${Math.max(6, Math.round((value / maximum) * 100))}%`;
+            bar.style.height = `${Math.max(5, Math.round((value / maximum) * 100))}%`;
             bar.title = `${number(value)} eventos`;
             fragment.append(bar);
         });
 
         container.replaceChildren(fragment);
+
+        const alertMaximum = Math.max(...alertValues);
+        const points = values.map((value, index) => {
+            const x = values.length === 1 ? 0 : (index / (values.length - 1)) * 100;
+            const alertIndex = Math.min(index, alertValues.length - 1);
+            const y = 100 - Math.max(5, Math.round((alertValues[alertIndex] / alertMaximum) * 100));
+            return `${x.toFixed(2)},${y}`;
+        }).join(' ');
+
+        line.setAttribute('points', points);
         container.setAttribute('aria-label', `Gráfico com ${values.length} pontos. Volume máximo de ${number(maximum)} eventos.`);
         return values.reduce((total, value) => total + value, 0);
     }
@@ -33,8 +43,9 @@ window.SiemDemo = window.SiemDemo || {};
     function renderEvents(tableBody, events) {
         const fragment = document.createDocumentFragment();
 
-        events.forEach((event) => {
+        events.forEach((event, index) => {
             const row = create('tr');
+            row.append(create('td', 'index', String(index + 1).padStart(2, '0')));
             row.append(create('td', 'mono', event.time));
             row.append(create('td', 'mono', event.sourceIp));
             row.append(create('td', 'mono', event.type));
@@ -67,7 +78,7 @@ window.SiemDemo = window.SiemDemo || {};
             main.append(create('span', '', alert.ip));
             item.append(main);
 
-            item.append(create('p', 'alert-foot', `${alert.count} eventos correlacionados na janela de 10 minutos`));
+            item.append(create('p', 'alert-foot', `${alert.count} eventos correlacionados · janela 10m`));
             fragment.append(item);
         });
 

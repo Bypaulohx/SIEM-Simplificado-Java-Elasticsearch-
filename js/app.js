@@ -1,6 +1,7 @@
 (function (Namespace) {
     const elements = {
         chart: document.getElementById('chart'),
+        chartPolyline: document.getElementById('chart-polyline'),
         chartTotal: document.getElementById('chart-total'),
         alertList: document.getElementById('alert-list'),
         alertCount: document.getElementById('alert-count'),
@@ -8,9 +9,12 @@
         eventCount: document.getElementById('event-count'),
         emptyState: document.getElementById('empty-state'),
         healthList: document.getElementById('health-list'),
+        timeline: document.getElementById('timeline'),
         search: document.getElementById('search'),
         environment: document.getElementById('environment'),
         simulate: document.getElementById('simulate'),
+        refresh: document.getElementById('refresh'),
+        saved: document.getElementById('saved'),
         toast: document.getElementById('toast'),
         kpis: {
             events: document.getElementById('kpi-events'),
@@ -39,8 +43,13 @@
     }
 
     function renderChart() {
-        const total = Namespace.ui.renderChart(elements.chart, Namespace.charts[state.range]);
-        elements.chartTotal.textContent = `${Namespace.ui.number(total)} eventos no período`;
+        const total = Namespace.ui.renderChart(
+            elements.chart,
+            elements.chartPolyline,
+            Namespace.charts[state.range],
+            Namespace.alertSeries[state.range]
+        );
+        elements.chartTotal.textContent = Namespace.ui.number(total);
     }
 
     function renderEvents() {
@@ -53,7 +62,7 @@
         });
 
         Namespace.ui.renderEvents(elements.eventList, filtered);
-        elements.eventCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'evento' : 'eventos'}`;
+        elements.eventCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'registro' : 'registros'}`;
         elements.emptyState.hidden = filtered.length > 0;
     }
 
@@ -71,6 +80,16 @@
 
     function randomItem(list) {
         return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function addTimelineItem(time, message) {
+        const item = document.createElement('li');
+        const stamp = document.createElement('time');
+        const text = document.createElement('span');
+        stamp.textContent = time;
+        text.textContent = message;
+        item.append(stamp, text);
+        elements.timeline.prepend(item);
     }
 
     function simulate() {
@@ -100,6 +119,7 @@
                 count: 5 + Math.floor(Math.random() * 10),
                 time: 'agora'
             });
+            addTimelineItem(critical.time, `${critical.type} em ${critical.sourceIp} entrou na fila de correlação`);
         }
 
         state.metrics.events += generated.length;
@@ -107,14 +127,21 @@
         state.metrics.ips += 2;
         state.metrics.latency = 38 + Math.floor(Math.random() * 10);
         Namespace.charts[state.range][Namespace.charts[state.range].length - 1] += generated.length;
+        Namespace.alertSeries[state.range][Namespace.alertSeries[state.range].length - 1] += 1;
 
         renderAll();
         Namespace.ui.showToast(elements.toast, `${generated.length} eventos simulados adicionados ao fluxo.`);
     }
 
-    document.querySelectorAll('.nav-link').forEach((link) => {
+    function refresh() {
+        elements.saved.textContent = 'salvo agora';
+        renderAll();
+        Namespace.ui.showToast(elements.toast, 'Painel atualizado com os dados mais recentes.');
+    }
+
+    document.querySelectorAll('.rail-link').forEach((link) => {
         link.addEventListener('click', () => {
-            document.querySelectorAll('.nav-link').forEach((item) => item.classList.remove('is-active'));
+            document.querySelectorAll('.rail-link').forEach((item) => item.classList.remove('is-active'));
             link.classList.add('is-active');
         });
     });
@@ -137,6 +164,12 @@
         });
     });
 
+    document.querySelectorAll('.panel-menu').forEach((button) => {
+        button.addEventListener('click', () => {
+            Namespace.ui.showToast(elements.toast, 'Opções do painel disponíveis na versão completa.');
+        });
+    });
+
     elements.search.addEventListener('input', (event) => {
         state.query = event.target.value;
         renderEvents();
@@ -148,6 +181,7 @@
     });
 
     elements.simulate.addEventListener('click', simulate);
+    elements.refresh.addEventListener('click', refresh);
 
     Namespace.ui.renderHealth(elements.healthList, Namespace.health);
     renderAll();

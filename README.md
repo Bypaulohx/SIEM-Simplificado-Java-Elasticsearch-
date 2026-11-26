@@ -6,14 +6,16 @@ O repositório traz duas partes: a API Spring Boot, que roda localmente, e um pa
 
 ## Painel web
 
-O painel em `index.html` mostra indicadores, volume de eventos, fluxo em tempo real, alertas prioritários, saúde dos serviços e a regra `BRUTE_FORCE`.
+O painel em `index.html` foi montado como um console de operação: navegação lateral compacta, breadcrumb, variáveis de dashboard, indicadores em faixa contínua e painéis ligados por linhas finas.
 
 Recursos disponíveis:
 
 - busca por IP, tipo e mensagem;
 - filtro por severidade e por ambiente;
-- gráfico com períodos de 1h, 24h e 7d;
-- botão para simular novos eventos e alertas;
+- gráfico de barras com linha de alertas e períodos de 1h, 24h e 7d;
+- lista de alertas com severidade e IP correlacionado;
+- fontes de dados, regra ativa e linha do tempo do incidente;
+- botão para simular novos eventos e atualizar o painel;
 - layout responsivo para desktop, tablet e celular.
 
 Para abrir localmente, basta abrir o `index.html` no navegador. O site publicado fica em `https://bypaulohx.github.io/SIEM-Simplificado-Java-Elasticsearch-/`.
@@ -70,8 +72,8 @@ curl -X POST http://localhost:8080/api/logs -H "Content-Type: application/json" 
 .
 ├── assets/images/  ícones da página
 ├── css/
-│   ├── base.css       variáveis, reset, botões e selos
-│   └── dashboard.css  layout, painéis, tabela e responsividade
+│   ├── base.css       variáveis, reset, selos e notificações
+│   └── dashboard.css  rail, painéis, gráfico, tabela e responsividade
 ├── js/
 │   ├── data.js        eventos, alertas e séries de demonstração
 │   ├── ui.js          renderização do painel
@@ -93,7 +95,7 @@ curl -X POST http://localhost:8080/api/logs -H "Content-Type: application/json" 
 
 ## Tecnologias
 
-HTML semântico, CSS com variáveis e grid, JavaScript com módulos em namespace, fontes Inter e JetBrains Mono. A API usa Java 17, Spring Boot 3.1 e o cliente oficial do Elasticsearch 8.10.
+HTML semântico, CSS com variáveis e grid, JavaScript com módulos em namespace, fontes IBM Plex Sans e IBM Plex Mono. A API usa Java 17, Spring Boot 3.1 e o cliente oficial do Elasticsearch 8.10.
 
 Projeto feito para estudo.
 
